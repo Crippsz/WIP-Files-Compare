@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      FLASK_ENV: production
+      FLASK_SECRET_KEY: ${FLASK_SECRET_KEY:-dev-key-change-in-production}
+    volumes:
+      - ./templates:/app/templates
+      - ./daily_wip_compare_app.py:/app/daily_wip_compare_app.py
+      - ./web_app.py:/app/web_app.py
+    restart: unless-stopped

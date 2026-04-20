@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: wip-compare
+    env: python
+    plan: free
+    branch: main
+    buildCommand: pip install -r requirements-prod.txt
+    startCommand: gunicorn web_app:app
+    autoDeploy: true
+    healthCheckPath: /health

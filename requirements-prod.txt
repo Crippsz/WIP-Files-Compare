@@ -1,0 +1,6 @@
+Flask
+pandas
+openpyxl
+XlsxWriter
+gunicorn
+python-dotenv
